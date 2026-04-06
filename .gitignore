@@ -1,0 +1,40 @@
+# ─── Gizli Anahtarlar (ASLA commit edilmemeli!) ─────────────
+nizam-i-sifa-key.json
+nizam-i-sifa-firebase-key.json
+*.key.json
+.env
+
+# ─── Python ─────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# ─── IDE ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Test / Cache ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ─── Node.js / React Native / Expo ──────────────────────────
+node_modules/
+.expo/
+dist/
+*.tsbuildinfo
+*.hbc
+
+# ─── OS ─────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

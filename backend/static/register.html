@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizam-i Sifa | Hekim Kayıt</title>
+    <style>
+        :root {
+            --bg: #0A1628;
+            --card: #0D1F3C;
+            --border: #1E3A5F;
+            --teal: #4ECDC4;
+            --text-main: #FFFFFF;
+            --text-mute: #5A7EA0;
+            --orange: #FF6B35;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--teal);
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            color: var(--text-mute);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-mute);
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--teal);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: var(--teal);
+            color: var(--bg);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        #errorMsg {
+            color: var(--orange);
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        #successMsg {
+            color: var(--teal);
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .switch-link {
+            margin-top: 20px;
+            font-size: 13px;
+            color: var(--text-mute);
+            display: block;
+            text-decoration: none;
+        }
+
+        .switch-link:hover {
+            color: var(--teal);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="logo">NİZAM-I <span>ŞİFA</span></div>
+        <div class="subtitle">Hekim Kayıt Paneli</div>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="input-group">
+                <label>Ad Soyad</label>
+                <input type="text" id="name" required placeholder="Dr. Ad Soyad">
+            </div>
+            <div class="input-group">
+                <label>Uzmanlık Alanı</label>
+                <input type="text" id="specialty" placeholder="Örn: Kardiyoloji">
+            </div>
+            <div class="input-group">
+                <label>E-posta</label>
+                <input type="email" id="email" required placeholder="dr@nizamisifa.com">
+            </div>
+            <div class="input-group">
+                <label>Şifre</label>
+                <input type="password" id="password" required placeholder="••••••••">
+            </div>
+            <button type="submit" class="login-btn" id="submitBtn">Kayıt Ol</button>
+            <div id="errorMsg"></div>
+            <div id="successMsg"></div>
+            <a href="login.html" class="switch-link">Zaten hesabınız var mı? Giriş yapın</a>
+        </form>
+    </div>
+
+    <script>
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const specialty = document.getElementById("specialty").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const btn = document.getElementById("submitBtn");
+            const err = document.getElementById("errorMsg");
+            const succ = document.getElementById("successMsg");
+
+            btn.innerText = "Kaydediliyor...";
+            btn.disabled = true;
+            err.style.display = "none";
+            succ.style.display = "none";
+
+            try {
+                const res = await fetch("/api/v1/doctor/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, specialty, email, password })
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.status === "success") {
+                    succ.innerText = "Kayıt başarılı! Giriş sayfasına yönlendiriliyorsunuz...";
+                    succ.style.display = "block";
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 2000);
+                } else {
+                    err.innerText = data.detail || "Kayıt başarısız.";
+                    err.style.display = "block";
+                }
+            } catch (error) {
+                err.innerText = "Sunucu bağlantı hatası.";
+                err.style.display = "block";
+            } finally {
+                btn.innerText = "Kayıt Ol";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

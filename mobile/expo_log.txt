@@ -1,0 +1,6 @@
+Starting project at C:\nizam-i-sifa\mobile
+ÔÇ║ Port 8081 is being used by another process
+ÔÇ║ Skipping dev server
+Input is required, but 'npx expo' is in non-interactive mode.
+Required input:
+> Use port 8082 instead?

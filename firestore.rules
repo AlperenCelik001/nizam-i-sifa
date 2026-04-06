@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Kullanıcılar (Mobile App) ─────────────────────────────────
+    // Giriş yapan kullanıcı kendi dökümanını okuyabilir/yazabilir
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ─── Hastalar ──────────────────────────────────────────────────
+    match /patients/{patientId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+
+      // Alt koleksiyonlar: reports, prescriptions, alerts
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // ─── Doktorlar ─────────────────────────────────────────────────
+    match /doctors/{doctorId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+
+    // ─── Randevular ────────────────────────────────────────────────
+    // Giriş yapan kullanıcı sadece kendi randevularını görebilir
+    match /appointments/{appointmentId} {
+      allow read: if request.auth != null 
+                  && resource.data.patient_id == request.auth.uid;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // ─── Yan Etki Raporları ────────────────────────────────────────
+    match /side_effect_reports/{reportId} {
+      allow read: if request.auth != null 
+                  && resource.data.patient_id == request.auth.uid;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null;
+    }
+
+    // ─── İlaç Yan Etki Veritabanı (SIDER) ─────────────────────────
+    match /medication_side_effects/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# Docker build context'inden hariç tutulacak dosyalar
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+tests/
+.env
+*.log
+
+# Credential dosyaları (Cloud Run'da Secret Manager kullanılacak)
+# Bu dosyalar build'e dahil OLMAMALI
+../../nizam-i-sifa-firebase-key.json
+../../nizam-i-sifa-key.json

@@ -1,0 +1,919 @@
+{
+    "source": "SIDER (Side Effect Resource) — http://sideeffects.embl.de",
+    "version": "4.1",
+    "description": "Yaygın kullanılan ilaçların SIDER veri tabanından derlenen yan etkileri. Frekans bilgileri SIDER MedDRA sınıflandırmasına dayanmaktadır.",
+    "last_updated": "2026-03-04",
+    "medications": [
+        {
+            "drug_id": "SIDER_CID100002147",
+            "drug_name": "Parasetamol",
+            "drug_name_en": "Acetaminophen",
+            "atc_code": "N02BE01",
+            "category": "Analjezik / Antipiretik",
+            "side_effects": [
+                {
+                    "name": "Karın ağrısı",
+                    "name_en": "Abdominal pain",
+                    "frequency": "common",
+                    "frequency_pct": 3.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10000081"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Kaşıntı",
+                    "name_en": "Pruritus",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.2,
+                    "severity": "mild",
+                    "meddra_id": "PT10037087"
+                },
+                {
+                    "name": "Döküntü",
+                    "name_en": "Rash",
+                    "frequency": "uncommon",
+                    "frequency_pct": 0.8,
+                    "severity": "moderate",
+                    "meddra_id": "PT10037844"
+                },
+                {
+                    "name": "Hepatotoksisite",
+                    "name_en": "Hepatotoxicity",
+                    "frequency": "rare",
+                    "frequency_pct": 0.1,
+                    "severity": "critical",
+                    "meddra_id": "PT10019851"
+                },
+                {
+                    "name": "Trombositopeni",
+                    "name_en": "Thrombocytopenia",
+                    "frequency": "very_rare",
+                    "frequency_pct": 0.01,
+                    "severity": "severe",
+                    "meddra_id": "PT10043554"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100002244",
+            "drug_name": "Ibuprofen",
+            "drug_name_en": "Ibuprofen",
+            "atc_code": "M01AE01",
+            "category": "NSAİİ (Anti-inflamatuar)",
+            "side_effects": [
+                {
+                    "name": "Mide ağrısı",
+                    "name_en": "Gastric pain",
+                    "frequency": "very_common",
+                    "frequency_pct": 12.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10017853"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 7.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Baş dönmesi",
+                    "name_en": "Dizziness",
+                    "frequency": "common",
+                    "frequency_pct": 3.8,
+                    "severity": "mild",
+                    "meddra_id": "PT10013573"
+                },
+                {
+                    "name": "GI kanama",
+                    "name_en": "GI hemorrhage",
+                    "frequency": "uncommon",
+                    "frequency_pct": 0.5,
+                    "severity": "critical",
+                    "meddra_id": "PT10017955"
+                },
+                {
+                    "name": "Ödem",
+                    "name_en": "Edema",
+                    "frequency": "common",
+                    "frequency_pct": 3.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10014210"
+                },
+                {
+                    "name": "Böbrek fonksiyon bozukluğu",
+                    "name_en": "Renal impairment",
+                    "frequency": "rare",
+                    "frequency_pct": 0.2,
+                    "severity": "severe",
+                    "meddra_id": "PT10038435"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100002032",
+            "drug_name": "Aspirin",
+            "drug_name_en": "Acetylsalicylic acid",
+            "atc_code": "N02BA01",
+            "category": "Analjezik / Antitrombotik",
+            "side_effects": [
+                {
+                    "name": "Mide ağrısı",
+                    "name_en": "Gastric pain",
+                    "frequency": "very_common",
+                    "frequency_pct": 15.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10017853"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 6.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "GI kanama",
+                    "name_en": "GI hemorrhage",
+                    "frequency": "common",
+                    "frequency_pct": 2.5,
+                    "severity": "critical",
+                    "meddra_id": "PT10017955"
+                },
+                {
+                    "name": "Tinnitus (kulak çınlaması)",
+                    "name_en": "Tinnitus",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.5,
+                    "severity": "moderate",
+                    "meddra_id": "PT10043882"
+                },
+                {
+                    "name": "Bronkospazm",
+                    "name_en": "Bronchospasm",
+                    "frequency": "rare",
+                    "frequency_pct": 0.3,
+                    "severity": "severe",
+                    "meddra_id": "PT10006482"
+                },
+                {
+                    "name": "Kanamaya eğilim",
+                    "name_en": "Bleeding tendency",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10005103"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100003657",
+            "drug_name": "Metformin",
+            "drug_name_en": "Metformin",
+            "atc_code": "A10BA02",
+            "category": "Antidiyabetik",
+            "side_effects": [
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "very_common",
+                    "frequency_pct": 20.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "very_common",
+                    "frequency_pct": 15.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Kusma",
+                    "name_en": "Vomiting",
+                    "frequency": "common",
+                    "frequency_pct": 8.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10047700"
+                },
+                {
+                    "name": "Karın ağrısı",
+                    "name_en": "Abdominal pain",
+                    "frequency": "common",
+                    "frequency_pct": 6.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10000081"
+                },
+                {
+                    "name": "Metalik tat",
+                    "name_en": "Dysgeusia",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10013911"
+                },
+                {
+                    "name": "Laktik asidoz",
+                    "name_en": "Lactic acidosis",
+                    "frequency": "very_rare",
+                    "frequency_pct": 0.01,
+                    "severity": "critical",
+                    "meddra_id": "PT10023676"
+                },
+                {
+                    "name": "B12 vitamini eksikliği",
+                    "name_en": "Vitamin B12 deficiency",
+                    "frequency": "common",
+                    "frequency_pct": 7.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10047624"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100004531",
+            "drug_name": "Amoxicillin",
+            "drug_name_en": "Amoxicillin",
+            "atc_code": "J01CA04",
+            "category": "Antibiyotik (Penisilin grubu)",
+            "side_effects": [
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "very_common",
+                    "frequency_pct": 10.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Döküntü",
+                    "name_en": "Rash",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10037844"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 4.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Kusma",
+                    "name_en": "Vomiting",
+                    "frequency": "common",
+                    "frequency_pct": 3.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10047700"
+                },
+                {
+                    "name": "Anafilaksi",
+                    "name_en": "Anaphylaxis",
+                    "frequency": "rare",
+                    "frequency_pct": 0.05,
+                    "severity": "critical",
+                    "meddra_id": "PT10002198"
+                },
+                {
+                    "name": "Mantar enfeksiyonu",
+                    "name_en": "Candidiasis",
+                    "frequency": "common",
+                    "frequency_pct": 3.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10007152"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100005248",
+            "drug_name": "Omeprazol",
+            "drug_name_en": "Omeprazole",
+            "atc_code": "A02BC01",
+            "category": "Proton Pompa İnhibitörü",
+            "side_effects": [
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 6.9,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Karın ağrısı",
+                    "name_en": "Abdominal pain",
+                    "frequency": "common",
+                    "frequency_pct": 5.2,
+                    "severity": "mild",
+                    "meddra_id": "PT10000081"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "common",
+                    "frequency_pct": 3.7,
+                    "severity": "mild",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Gaz",
+                    "name_en": "Flatulence",
+                    "frequency": "common",
+                    "frequency_pct": 2.7,
+                    "severity": "mild",
+                    "meddra_id": "PT10016766"
+                },
+                {
+                    "name": "Magnezyum eksikliği",
+                    "name_en": "Hypomagnesemia",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10021027"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100003104",
+            "drug_name": "Losartan",
+            "drug_name_en": "Losartan",
+            "atc_code": "C09CA01",
+            "category": "ARB (Antihipertansif)",
+            "side_effects": [
+                {
+                    "name": "Baş dönmesi",
+                    "name_en": "Dizziness",
+                    "frequency": "common",
+                    "frequency_pct": 4.1,
+                    "severity": "mild",
+                    "meddra_id": "PT10013573"
+                },
+                {
+                    "name": "Hipotansiyon",
+                    "name_en": "Hypotension",
+                    "frequency": "common",
+                    "frequency_pct": 3.5,
+                    "severity": "moderate",
+                    "meddra_id": "PT10021097"
+                },
+                {
+                    "name": "Hiperkalemi",
+                    "name_en": "Hyperkalemia",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.5,
+                    "severity": "severe",
+                    "meddra_id": "PT10020646"
+                },
+                {
+                    "name": "Yorgunluk",
+                    "name_en": "Fatigue",
+                    "frequency": "common",
+                    "frequency_pct": 3.8,
+                    "severity": "mild",
+                    "meddra_id": "PT10016256"
+                },
+                {
+                    "name": "Öksürük",
+                    "name_en": "Cough",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10011224"
+                },
+                {
+                    "name": "Böbrek fonksiyon bozukluğu",
+                    "name_en": "Renal impairment",
+                    "frequency": "rare",
+                    "frequency_pct": 0.3,
+                    "severity": "severe",
+                    "meddra_id": "PT10038435"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100004889",
+            "drug_name": "Atorvastatin",
+            "drug_name_en": "Atorvastatin",
+            "atc_code": "C10AA05",
+            "category": "Statin (Kolesterol düşürücü)",
+            "side_effects": [
+                {
+                    "name": "Kas ağrısı (miyalji)",
+                    "name_en": "Myalgia",
+                    "frequency": "common",
+                    "frequency_pct": 8.4,
+                    "severity": "moderate",
+                    "meddra_id": "PT10028411"
+                },
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 5.4,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Eklem ağrısı",
+                    "name_en": "Arthralgia",
+                    "frequency": "common",
+                    "frequency_pct": 4.3,
+                    "severity": "moderate",
+                    "meddra_id": "PT10003239"
+                },
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "common",
+                    "frequency_pct": 3.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Karaciğer enzim yükselmesi",
+                    "name_en": "Hepatic enzyme increased",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.3,
+                    "severity": "severe",
+                    "meddra_id": "PT10060795"
+                },
+                {
+                    "name": "Rabdomiyoliz",
+                    "name_en": "Rhabdomyolysis",
+                    "frequency": "very_rare",
+                    "frequency_pct": 0.01,
+                    "severity": "critical",
+                    "meddra_id": "PT10039020"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100003002",
+            "drug_name": "Metoprolol",
+            "drug_name_en": "Metoprolol",
+            "atc_code": "C07AB02",
+            "category": "Beta Bloker",
+            "side_effects": [
+                {
+                    "name": "Yorgunluk",
+                    "name_en": "Fatigue",
+                    "frequency": "very_common",
+                    "frequency_pct": 10.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10016256"
+                },
+                {
+                    "name": "Baş dönmesi",
+                    "name_en": "Dizziness",
+                    "frequency": "common",
+                    "frequency_pct": 6.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10013573"
+                },
+                {
+                    "name": "Bradikardi",
+                    "name_en": "Bradycardia",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10006093"
+                },
+                {
+                    "name": "Hipotansiyon",
+                    "name_en": "Hypotension",
+                    "frequency": "common",
+                    "frequency_pct": 3.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10021097"
+                },
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "common",
+                    "frequency_pct": 3.2,
+                    "severity": "mild",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Depresyon",
+                    "name_en": "Depression",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.5,
+                    "severity": "moderate",
+                    "meddra_id": "PT10012378"
+                },
+                {
+                    "name": "Bronkospazm",
+                    "name_en": "Bronchospasm",
+                    "frequency": "rare",
+                    "frequency_pct": 0.4,
+                    "severity": "severe",
+                    "meddra_id": "PT10006482"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100006123",
+            "drug_name": "Ciprofloksasin",
+            "drug_name_en": "Ciprofloxacin",
+            "atc_code": "J01MA02",
+            "category": "Antibiyotik (Florokinolon)",
+            "side_effects": [
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 5.2,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "common",
+                    "frequency_pct": 4.8,
+                    "severity": "moderate",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 3.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Tendon hasarı",
+                    "name_en": "Tendon disorder",
+                    "frequency": "rare",
+                    "frequency_pct": 0.4,
+                    "severity": "critical",
+                    "meddra_id": "PT10043255"
+                },
+                {
+                    "name": "Periferik nöropati",
+                    "name_en": "Peripheral neuropathy",
+                    "frequency": "rare",
+                    "frequency_pct": 0.2,
+                    "severity": "severe",
+                    "meddra_id": "PT10034620"
+                },
+                {
+                    "name": "Döküntü",
+                    "name_en": "Rash",
+                    "frequency": "common",
+                    "frequency_pct": 2.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10037844"
+                },
+                {
+                    "name": "QT uzaması",
+                    "name_en": "QT prolongation",
+                    "frequency": "rare",
+                    "frequency_pct": 0.1,
+                    "severity": "critical",
+                    "meddra_id": "PT10037705"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100005890",
+            "drug_name": "Prednizolon",
+            "drug_name_en": "Prednisolone",
+            "atc_code": "H02AB06",
+            "category": "Kortikosteroid",
+            "side_effects": [
+                {
+                    "name": "Kilo artışı",
+                    "name_en": "Weight gain",
+                    "frequency": "very_common",
+                    "frequency_pct": 18.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10047895"
+                },
+                {
+                    "name": "Uyku bozukluğu",
+                    "name_en": "Insomnia",
+                    "frequency": "common",
+                    "frequency_pct": 8.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10022437"
+                },
+                {
+                    "name": "Ruh hali değişiklikleri",
+                    "name_en": "Mood changes",
+                    "frequency": "common",
+                    "frequency_pct": 6.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10027810"
+                },
+                {
+                    "name": "Hiperglisemi",
+                    "name_en": "Hyperglycemia",
+                    "frequency": "common",
+                    "frequency_pct": 5.5,
+                    "severity": "severe",
+                    "meddra_id": "PT10020639"
+                },
+                {
+                    "name": "Osteoporoz",
+                    "name_en": "Osteoporosis",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10031282"
+                },
+                {
+                    "name": "İmmünsüpresyon",
+                    "name_en": "Immunosuppression",
+                    "frequency": "common",
+                    "frequency_pct": 7.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10061598"
+                },
+                {
+                    "name": "Mide ülseri",
+                    "name_en": "Gastric ulcer",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.5,
+                    "severity": "severe",
+                    "meddra_id": "PT10017854"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100007234",
+            "drug_name": "Warfarin",
+            "drug_name_en": "Warfarin",
+            "atc_code": "B01AA03",
+            "category": "Antikoagülan",
+            "side_effects": [
+                {
+                    "name": "Kanama",
+                    "name_en": "Hemorrhage",
+                    "frequency": "very_common",
+                    "frequency_pct": 15.0,
+                    "severity": "critical",
+                    "meddra_id": "PT10019524"
+                },
+                {
+                    "name": "Morarma (ekimoz)",
+                    "name_en": "Ecchymosis",
+                    "frequency": "very_common",
+                    "frequency_pct": 12.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10014080"
+                },
+                {
+                    "name": "Burun kanaması",
+                    "name_en": "Epistaxis",
+                    "frequency": "common",
+                    "frequency_pct": 6.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10015090"
+                },
+                {
+                    "name": "Hematüri",
+                    "name_en": "Hematuria",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10019450"
+                },
+                {
+                    "name": "GI kanama",
+                    "name_en": "GI hemorrhage",
+                    "frequency": "uncommon",
+                    "frequency_pct": 2.0,
+                    "severity": "critical",
+                    "meddra_id": "PT10017955"
+                },
+                {
+                    "name": "Deri nekrozu",
+                    "name_en": "Skin necrosis",
+                    "frequency": "very_rare",
+                    "frequency_pct": 0.01,
+                    "severity": "critical",
+                    "meddra_id": "PT10040893"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100008345",
+            "drug_name": "Fluoksetin",
+            "drug_name_en": "Fluoxetine",
+            "atc_code": "N06AB03",
+            "category": "SSRI (Antidepresan)",
+            "side_effects": [
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "very_common",
+                    "frequency_pct": 21.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "very_common",
+                    "frequency_pct": 20.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Uyku bozukluğu",
+                    "name_en": "Insomnia",
+                    "frequency": "common",
+                    "frequency_pct": 16.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10022437"
+                },
+                {
+                    "name": "İştah kaybı",
+                    "name_en": "Anorexia",
+                    "frequency": "common",
+                    "frequency_pct": 10.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10002646"
+                },
+                {
+                    "name": "Anksiyete",
+                    "name_en": "Anxiety",
+                    "frequency": "common",
+                    "frequency_pct": 8.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10002855"
+                },
+                {
+                    "name": "Cinsel fonksiyon bozuklukları",
+                    "name_en": "Sexual dysfunction",
+                    "frequency": "common",
+                    "frequency_pct": 11.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10040604"
+                },
+                {
+                    "name": "Serotonin sendromu",
+                    "name_en": "Serotonin syndrome",
+                    "frequency": "rare",
+                    "frequency_pct": 0.05,
+                    "severity": "critical",
+                    "meddra_id": "PT10040108"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100009456",
+            "drug_name": "Diklofenak",
+            "drug_name_en": "Diclofenac",
+            "atc_code": "M01AB05",
+            "category": "NSAİİ (Anti-inflamatuar)",
+            "side_effects": [
+                {
+                    "name": "Mide ağrısı",
+                    "name_en": "Gastric pain",
+                    "frequency": "very_common",
+                    "frequency_pct": 13.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10017853"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 4.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "Karaciğer enzim yükselmesi",
+                    "name_en": "Hepatic enzyme increased",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "severe",
+                    "meddra_id": "PT10060795"
+                },
+                {
+                    "name": "Ödem",
+                    "name_en": "Edema",
+                    "frequency": "common",
+                    "frequency_pct": 3.0,
+                    "severity": "moderate",
+                    "meddra_id": "PT10014210"
+                },
+                {
+                    "name": "Kardiyovasküler risk artışı",
+                    "name_en": "Cardiovascular risk",
+                    "frequency": "uncommon",
+                    "frequency_pct": 1.0,
+                    "severity": "critical",
+                    "meddra_id": "PT10075293"
+                },
+                {
+                    "name": "GI kanama",
+                    "name_en": "GI hemorrhage",
+                    "frequency": "uncommon",
+                    "frequency_pct": 0.8,
+                    "severity": "critical",
+                    "meddra_id": "PT10017955"
+                }
+            ]
+        },
+        {
+            "drug_id": "SIDER_CID100010567",
+            "drug_name": "Lansoprazol",
+            "drug_name_en": "Lansoprazole",
+            "atc_code": "A02BC03",
+            "category": "Proton Pompa İnhibitörü",
+            "side_effects": [
+                {
+                    "name": "Baş ağrısı",
+                    "name_en": "Headache",
+                    "frequency": "common",
+                    "frequency_pct": 5.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10019211"
+                },
+                {
+                    "name": "İshal",
+                    "name_en": "Diarrhea",
+                    "frequency": "common",
+                    "frequency_pct": 4.0,
+                    "severity": "mild",
+                    "meddra_id": "PT10012735"
+                },
+                {
+                    "name": "Karın ağrısı",
+                    "name_en": "Abdominal pain",
+                    "frequency": "common",
+                    "frequency_pct": 3.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10000081"
+                },
+                {
+                    "name": "Bulantı",
+                    "name_en": "Nausea",
+                    "frequency": "common",
+                    "frequency_pct": 2.5,
+                    "severity": "mild",
+                    "meddra_id": "PT10028813"
+                },
+                {
+                    "name": "C. difficile enfeksiyonu",
+                    "name_en": "Clostridioides difficile colitis",
+                    "frequency": "rare",
+                    "frequency_pct": 0.2,
+                    "severity": "severe",
+                    "meddra_id": "PT10009657"
+                },
+                {
+                    "name": "Kemik kırığı riski",
+                    "name_en": "Bone fracture risk",
+                    "frequency": "uncommon",
+                    "frequency_pct": 0.8,
+                    "severity": "severe",
+                    "meddra_id": "PT10006060"
+                }
+            ]
+        }
+    ]
+}

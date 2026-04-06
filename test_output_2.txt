@@ -1,0 +1,38 @@
+=== SENARYO: Atorvastatin + Bas agrisi, Bulanti, Yorgunluk ===
+HTTP Status: 200
+Report ID: e50a1ac0-6686-4e4f-80bd-325f3a005396
+Critical Alerts: 1
+
+--- CRITICAL ALERTS ---
+  {"type": "severe_symptom", "severity": "warning", "message": "⚠️ Şiddetli semptom: 'bulantı' — seviye: SeverityLevel.SEVERE.", "details": {"symptom": "bulantı", "reported_severity": "severe"}, "timestamp": "2026-03-07T13:55:23.443201", "alert_id": "ad8dc842-4586-4f37-9ad2-4d57d3d28bac", "created_at": "2026-03-07T13:55:23.555642", "is_read": false}
+
+=== AI CLINICAL INSIGHT ===
+
+## KLİNİK DEĞERLENDİRME
+
+### 1. 📊 Genel Durum Değerlendirmesi
+
+Hastanın semptomları son raporlarla tutarlılık göstermektedir. Ağrı seviyesi sabit kalırken, baş ağrısı, bulantı ve yorgunluk devam etmektedir. Hastanın kas ağrılarının artması ve uyku sorunları yaşaması dikkat çekicidir.
+
+### 2. 💊 SIDER Yan Etki Karşılaştırması
+
+Atorvastatin ile ilişkili olarak hastanın semptomları SIDER veri tabanındaki bilinen yan etkilerle eşleşmektedir:
+
+*   **Kas ağrısı (Miyalji):** %8.4
+*   **Baş ağrısı:** %5.4
+*   **Eklem ağrısı:** %4.3
+
+**Toplam Yan Etki Riski:** %6.03 (Kas ağrılarının artması ve uyku sorunları dikkate alınarak ağırlıklandırılmıştır.)
+
+⚠️ **Yan Etki Riski: %6.03 (Düşük Risk)**
+
+### 3. 🚨 Risk Değerlendirmesi
+
+SIDER veri tabanında kritik yan etki olarak belirtilen Rabdomiyoliz riski mevcuttur, ancak hastanın mevcut semptomları Rabdomiyoliz ile doğrudan ilişkili değildir. Kas ağrılarının şiddeti ve uyku sorunları nedeniyle yakından takip gereklidir.
+
+### 4. 💡 Hekime Öneri
+
+1.  **Atorvastatin Dozunun Gözden Geçirilmesi:** Hastanın semptomlarının şiddeti ve uyku sorunları dikkate alınarak Atorvastatin dozunun düşürülmesi veya farklı bir statin ile değiştirilmesi değerlendirilmelidir.
+2.  **CK (Kreatin Kinaz) Seviyesinin Takibi:** Rabdomiyoliz riskini değerlendirmek için CK seviyesi ölçülmeli ve düzenli olarak takip edilmelidir.
+3.  **Alternatif Ağrı Yönetimi:** Kas ağrıları için non-farmakolojik yöntemler (egzersiz, masaj vb.) ve gerekirse ağrı kesiciler (parasetamol gibi) değerlendirilmelidir.
+

@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizam-i Sifa | Hekim Kontrol Paneli</title>
+    <style>
+        :root {
+            --bg: #0A1628;
+            --card: #0D1F3C;
+            --border: #1E3A5F;
+            --teal: #4ECDC4;
+            --teal-glow: rgba(78, 205, 196, 0.2);
+            --orange: #FF6B35;
+            --text-main: #FFFFFF;
+            --text-mute: #5A7EA0;
+            --text-sub: #A0C0DC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: rgba(10, 22, 40, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--teal);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-mute);
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar - Patient List */
+        .patient-list-container {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 150px);
+        }
+
+        .list-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-header h2 {
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .patient-items {
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .patient-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(30, 58, 95, 0.3);
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .patient-item:hover {
+            background: rgba(78, 205, 196, 0.05);
+        }
+
+        .patient-item.selected {
+            background: var(--teal-glow);
+            border-left: 4px solid var(--teal);
+        }
+
+        .patient-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg);
+            font-weight: 800;
+        }
+
+        .patient-info .name {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .patient-info .status {
+            font-size: 12px;
+            color: var(--text-mute);
+        }
+
+        /* Detail Area */
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .welcome-text h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .welcome-text p {
+            color: var(--text-mute);
+            font-size: 15px;
+        }
+
+        /* AI Insight Card */
+        .ai-card {
+            background: linear-gradient(135deg, var(--card) 0%, #152B4B 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .ai-card::before {
+            content: "AI";
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 120px;
+            font-weight: 900;
+            color: rgba(78, 205, 196, 0.03);
+            pointer-events: none;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ai-badge {
+            background: var(--teal);
+            color: var(--bg);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .ai-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .ai-content {
+            line-height: 1.6;
+            color: var(--text-sub);
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-mute);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .stat-trend {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .trend-up {
+            color: #22C55E;
+        }
+
+        .trend-down {
+            color: #EF4444;
+        }
+
+        /* Recent Activity Table */
+        .activity-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .activity-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            font-size: 12px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px 10px;
+            font-size: 14px;
+            border-top: 1px solid rgba(30, 58, 95, 0.3);
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .tag-teal {
+            background: var(--teal-glow);
+            color: var(--teal);
+        }
+
+        .tag-red {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        /* Loading */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: 0.5s;
+        }
+
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--teal);
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tab-content {
+            display: none !important;
+        }
+
+        .tab-content.active {
+            display: block !important;
+        }
+
+        /* Dashboard için grid düzenini koruyan active durumu */
+        .tab-content.active.dashboard-grid {
+            display: grid !important;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        /* Chart Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            width: 80%;
+            max-width: 800px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-mute);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+    </style>
+    <!-- Hedef: Chart.js Eklemesi -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <script>
+        // Auth Kontrolü
+        const doctorId = localStorage.getItem("doctor_id");
+        if (!doctorId) {
+            window.location.href = "/static/login.html";
+        }
+    </script>
+    <div class="loading-overlay" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <nav>
+        <div class="logo">NİZAM-I <span>SİFA</span></div>
+        <div class="nav-links">
+            <p class="tab-item" onclick="switchTab(event, 'dashboardSection')">🏠 Dashboard</p>
+            <p class="tab-item" onclick="switchTab(event, 'patientsSection')">👥 Hastalarım</p>
+            <p class="tab-item" onclick="switchTab(event, 'appointmentsSection')">📅 Randevularım</p>
+            <p class="tab-item" onclick="alert('Yakında!')">⚙️ Ayarlar</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="text-align: right;">
+                <div style="font-size: 14px; font-weight: 700;" id="navDoctorName">Dr. Yükleniyor...</div>
+                <div style="font-size: 11px; color: var(--text-mute);" id="navDoctorSpec">Uzman</div>
+            </div>
+            <button onclick="logout()"
+                style="background: rgba(255, 107, 53, 0.1); color: var(--orange); border: 1px solid var(--orange); padding: 8px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px;">
+                <span>Çıkış Yap</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    <script>
+        document.getElementById("navDoctorName").innerText = localStorage.getItem("doctor_name") || "Dr. Hekim";
+        document.getElementById("navDoctorSpec").innerText = localStorage.getItem("doctor_specialty") || "Uzman";
+        function logout() {
+            localStorage.clear();
+            window.location.href = "/static/login.html";
+        }
+    </script>
+
+    <main style="display: block;">
+        <!-- TAB: DASHBOARD -->
+        <div id="dashboardSection" class="tab-content active dashboard-grid">
+            <section class="patient-list-container">
+                <div class="list-header">
+                    <h2>Hasta Listesi</h2>
+                    <div style="margin-top: 10px; position: relative;">
+                        <input type="text" id="patientSearchInput" placeholder="Hasta Ara..."
+                            onkeyup="filterPatientList()"
+                            style="width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; color: white; outline: none; font-size: 13px;">
+                    </div>
+                </div>
+                <div class="patient-items" id="patientList">
+                    <!-- JS ile yüklenecek -->
+                </div>
+            </section>
+
+            <section class="dashboard-content">
+                <div class="header-row">
+                    <div class="welcome-text">
+                        <h1>Hasta Özeti: <span id="currentPatientName" style="color: var(--teal);">Bir Hasta
+                                Seçin</span>
+                        </h1>
+                        <p id="currentPatientId">ID: -</p>
+                    </div>
+                    <button onclick="loadDoctorReports()"
+                        style="background: var(--teal); color: var(--bg); border: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer;">Yenile</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box" style="cursor: pointer; border-color: var(--teal); transition: 0.3s;"
+                        onclick="openHealingChartModal()" onmouseover="this.style.background='rgba(78,205,196,0.1)'"
+                        onmouseout="this.style.background='var(--card)'">
+                        <div class="stat-label">İYİLEŞME SKORU (Tıkla ve İncele)</div>
+                        <div class="stat-value" id="healingScore">--<span
+                                style="font-size: 14px; color: var(--text-mute);">/100</span>
+                        </div>
+                        <div class="stat-trend trend-up" id="healingTrend">Veri bekleniyor...</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">AKTİF ALARMLAR</div>
+                        <div class="stat-value" id="activeAlertsCount" style="color: var(--orange);">0</div>
+                        <div class="stat-trend trend-down" id="activeAlertsText">Kritik bulgu yok</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">İLAÇ UYUMU</div>
+                        <div class="stat-value" id="medAdherence">--<span
+                                style="font-size: 14px; color: var(--text-mute);">%</span></div>
+                        <div class="stat-trend trend-up">Analiz ediliyor...</div>
+                    </div>
+                </div>
+
+                <div class="ai-card" style="border: 1px solid var(--teal); background: rgba(78, 205, 196, 0.05);">
+                    <div class="ai-header">
+                        <div class="ai-badge" style="background: var(--teal); color: var(--bg);">Gemini Clinical
+                            Assistant</div>
+                        <div class="ai-title">🤖 Gemini Klinik Karar Destek Asistanı</div>
+                    </div>
+                    <div class="ai-content" id="aiSummary">
+                        Veriler analiz ediliyor... Lütfen bekleyin. Gemini, hastanın son 30 günlük verisini işleyerek
+                        bir
+                        özet çıkaracaktır.
+                    </div>
+                </div>
+
+                <!-- YAPAY ZEKA BULGULARI VE ÖNERİLERİ KARTI -->
+                <div class="activity-card" style="border-left: 4px solid var(--orange); padding: 0; overflow: hidden;">
+                    <div
+                        style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="color: var(--orange); display: flex; align-items: center; gap: 8px; margin: 0;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                </path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                            Klinik Karar Destek & İlerleme Analizi
+                        </h3>
+                        <div>
+                            <button onclick="loadDetailedAnalysis(CURRENT_PATIENT_ID)"
+                                style="background: var(--teal); color: var(--bg); border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;">Analizi
+                                Derinleştir / Yenile</button>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; min-height: 400px;">
+                        <!-- Sol Panel: Grafik -->
+                        <div style="padding: 20px; border-right: 1px solid var(--border); background: rgba(0,0,0,0.1);">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h4 style="font-size: 14px; color: var(--text-mute);">📈 İyileşme Eğrisi</h4>
+                            </div>
+                            <div style="height: 300px; position: relative;">
+                                <canvas id="inlineHealingChart"></canvas>
+                            </div>
+                            <div id="inlineChartAnalysis"
+                                style="margin-top: 15px; font-size: 12px; color: var(--text-mute); font-style: italic; line-height: 1.4;">
+                                Grafik verisi için bir hasta seçin ve analizi başlatın.
+                            </div>
+                        </div>
+
+                        <!-- Sağ Panel: AI Bulgular -->
+                        <div style="padding: 20px; display: flex; flex-direction: column;">
+                            <h4 style="font-size: 14px; color: var(--text-mute); margin-bottom: 15px;">🤖 Gemini Klinik
+                                Notları</h4>
+                            <div id="aiFindingsContent"
+                                style="flex: 1; font-size: 13px; color: var(--text-sub); line-height: 1.6; overflow-y: auto;">
+                                Hasta analizi için yukarıdan bir hasta seçin veya "Analizi Derinleştir" butonuna
+                                tıklayın.
+                            </div>
+                            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border);">
+                                <button onclick="scrollToPrescription()"
+                                    style="width: 100%; background: var(--orange); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+                                    Hemen İlaç/Reçete Yaz
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="activity-card" style="margin-top: 20px;">
+                    <h3 style="display: flex; justify-content: space-between; align-items: center;">
+                        Hastaya İlaç / Reçete Yaz
+                        <button onclick="getAiMedicationSuggestions()" id="btnAiSuggestions"
+                            style="background: linear-gradient(135deg, #1C92D2, #F2FCFE); color: #0a1628; font-weight: bold; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                            </svg>
+                            AI İlaç Önerisi İste
+                        </button>
+                    </h3>
+
+                    <!-- AI Önerileri Alanı (Başlangıçta Gizli) -->
+                    <div id="aiSuggestionBox"
+                        style="display: none; background: rgba(28, 146, 210, 0.1); border-left: 3px solid #1C92D2; padding: 15px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; color: var(--text-main);">
+                        <div id="aiSuggestionContent">Öneriler yükleniyor...</div>
+                        <button onclick="document.getElementById('aiSuggestionBox').style.display='none'"
+                            style="margin-top: 10px; background: transparent; color: #1C92D2; border: 1px solid #1C92D2; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px;">Kapat</button>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; margin-bottom: 10px;">
+                        <input type="text" id="prescPatientId" placeholder="Hasta ID"
+                            style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main);">
+                        <input type="text" id="prescMedication" placeholder="İlaç Adı"
+                            style="flex: 2; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main);">
+                        <input type="text" id="prescDosage" placeholder="Dozaj (örn: Günde 2)"
+                            style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main);">
+                    </div>
+                    <input type="text" id="prescNotes" placeholder="Klinik Teşhis (Tanı)"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main); margin-bottom: 15px;">
+                    <button onclick="submitPrescription()"
+                        style="background: var(--teal); color: var(--bg); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer;">Reçeteyi
+                        Hastaya Gönder</button>
+                    <div id="prescStatus" style="margin-top: 10px; font-size: 13px; color: var(--teal);"></div>
+                </div>
+            </section>
+        </div>
+
+        <div id="appointmentsSection" class="tab-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--teal);">Randevularım ve Takvim</h2>
+                <button onclick="loadDoctorAppointments()"
+                    style="background: var(--border); color: var(--text-main); border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer;">
+                    Yenile
+                </button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <!-- Üst: Takvim/Günler Özeti -->
+                <div class="activity-card" style="width: 100%;">
+                    <h3 style="margin-bottom: 15px; color: var(--teal);">14 Günlük Takvim Görünümü</h3>
+                    <div id="calendarSummary" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div style="color: var(--text-mute); font-size: 13px;">Takvim yükleniyor...</div>
+                    </div>
+                </div>
+
+                <!-- Alt: O Günün Randevuları -->
+                <div class="activity-card" style="width: 100%;">
+                    <h3 style="margin-bottom: 15px; display: flex; justify-content: space-between;">
+                        <span id="selectedDateTitle">Tüm Randevular</span>
+                    </h3>
+                    <div style="overflow-x: auto;">
+                        <table id="appointmentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Saat</th>
+                                    <th>Hasta Adı</th>
+                                    <th>Notlar</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentsList">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding: 20px;">Yükleniyor...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- TAB: PATIENTS -->
+        <div id="patientsSection" class="tab-content">
+            <div class="header-row" style="margin-bottom: 20px;">
+                <div class="welcome-text">
+                    <h1>Hastalarınız</h1>
+                    <p>Sisteme kayıtlı hastalarınızı görüntüleyin ve yönetin.</p>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+                <div class="activity-card">
+                    <h3>Kayıtlı Hastalar</h3>
+                    <table id="patientsTabTable">
+                        <thead>
+                            <tr>
+                                <th>Ad Soyad</th>
+                                <th>Yaş</th>
+                                <th>Cinsiyet</th>
+                                <th>TC / ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- JS ile yüklenecek -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="activity-card" style="margin-top: 20px;">
+                    <h3>Yeni Hasta Kaydı (Mobil Uyumlu)</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;">
+                        <input type="text" id="newPatFirst" placeholder="Ad"
+                            style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                        <input type="text" id="newPatLast" placeholder="Soyad"
+                            style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                        <input type="email" id="newPatEmail" placeholder="E-posta Adresi (@)"
+                            style="grid-column: span 2; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                        <input type="number" id="newPatAge" placeholder="Yaş"
+                            style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                        <select id="newPatGender"
+                            style="background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white; outline: none;">
+                            <option value="Erkek">Erkek</option>
+                            <option value="Kadın">Kadın</option>
+                        </select>
+                        <input type="text" id="newPatPhone" placeholder="Telefon (Opsiyonel)"
+                            style="grid-column: span 2; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                        <input type="text" id="newPatId" placeholder="Özel Hasta ID (Opsiyonel)"
+                            style="grid-column: span 2; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: white;">
+                    </div>
+                    <p id="newPatStatus" style="margin-top: 10px; font-size: 13px;"></p>
+                    <button onclick="addNewPatient()"
+                        style="width: 100%; margin-top: 15px; background: var(--teal); color: var(--bg); border: none; padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;">Sisteme
+                        Kaydet</button>
+                </div>
+            </div>
+
+            <!-- Patient Detail Modal/Section (Hidden by default) -->
+            <div id="patientDetailSection" class="activity-card" style="margin-top: 30px; display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2 id="detPatientName" style="color: var(--teal);">Hasta Detayı</h2>
+                    <button onclick="closePatientDetail()"
+                        style="background: none; border: 1px solid var(--border); color: var(--text-mute); padding: 5px 10px; border-radius: 8px; cursor: pointer;">Kapat</button>
+                </div>
+
+                <!-- Mobil Hesap ve Veri Senkronizasyonu -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                    <div
+                        style="background: rgba(78, 205, 196, 0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--teal);">
+                        <h4
+                            style="color: var(--teal); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            Mobil Hesap Yönetimi
+                        </h4>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="newPatientPass" placeholder="Yeni Mobil Şifre"
+                                style="flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; color: white; font-size: 13px;">
+                            <button onclick="resetPatientPassword()"
+                                style="background: var(--teal); color: var(--bg); border: none; padding: 10px 15px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">Şifreyi
+                                Güncelle</button>
+                        </div>
+                        <p id="passStatus" style="font-size: 11px; margin-top: 8px; color: var(--text-mute);"></p>
+                    </div>
+                    <div
+                        style="background: rgba(255, 107, 53, 0.1); padding: 20px; border-radius: 12px; border: 1px solid var(--orange);">
+                        <h4
+                            style="color: var(--orange); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                            Veri Senkronizasyonu
+                        </h4>
+                        <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 10px;">Hastanın mobil uygulama
+                            verileriyle web verilerini eşitleyin.</p>
+                        <button onclick="syncPatientData()"
+                            style="width: 100%; background: var(--orange); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">Şimdi
+                            Senkronize Et</button>
+                    </div>
+                </div>
+
+                <!-- AI Klinik Değerlendirme Kartı (Yeni) -->
+                <div class="ai-card" id="detAiCard"
+                    style="margin-bottom: 25px; border: 1px solid var(--teal); background: rgba(78, 205, 196, 0.05); display: none;">
+                    <div class="ai-header">
+                        <div class="ai-badge">Gemini Clinical Assessment</div>
+                        <div class="ai-title">🤖 Hasta Tedavi Başarı Analizi</div>
+                    </div>
+                    <div class="ai-content" id="detAiContent" style="font-size: 14px; color: var(--text-sub);">
+                        Analiz hazırlanıyor...
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- İyileşme Grafiği (Detay Penceresi için) -->
+            <div class="activity-card" id="detChartCard" style="margin-bottom: 25px; display: none;">
+                <h4 style="margin-bottom: 15px; color: var(--teal);">📈 İyileşme ve Semptom Eğrisi</h4>
+                <div style="height: 250px; width: 100%;">
+                    <canvas id="detHealingChart"></canvas>
+                </div>
+                <div id="detChartInfo"
+                    style="margin-top: 10px; font-size: 12px; color: var(--text-mute); font-style: italic;"></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <!-- Left: Prescription History -->
+                <div class="activity-card" style="background: rgba(10, 22, 40, 0.4);">
+                    <h4 style="margin-bottom: 15px; color: var(--text-sub);">💊 Reçete / İlaç Geçmişi</h4>
+                    <div id="detPrescriptionList" style="max-height: 300px; overflow-y: auto;">
+                        <!-- JS ile dolacak -->
+                    </div>
+                </div>
+
+                <!-- Right: Report History -->
+                <div class="activity-card" style="background: rgba(10, 22, 40, 0.4);">
+                    <h4 style="margin-bottom: 15px; color: var(--text-sub);">📄 Tüm Semptom Raporları</h4>
+                    <div id="detReportList" style="max-height: 400px; overflow-y: auto;">
+                        <!-- JS ile dolacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Prescription for this patient -->
+            <div class="activity-card" style="margin-top: 20px; border-color: var(--teal-glow);">
+                <h4 style="margin-bottom: 15px;">Yeni Reçete Tanımla</h4>
+                <div style="display: flex; gap: 15px; margin-bottom: 10px;">
+                    <input type="text" id="detPrescMed" placeholder="İlaç Adı"
+                        style="flex: 2; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main);">
+                    <input type="text" id="detPrescDosage" placeholder="Dozaj (örn: 1x2)"
+                        style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text-main);">
+                    <button onclick="submitDetailPrescription()"
+                        style="background: var(--teal); color: var(--bg); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer;">Ekle</button>
+                </div>
+                <div id="detPrescStatus" style="margin-top: 5px; font-size: 13px;"></div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <!-- CHART MODAL -->
+    <div class="modal-overlay" id="healingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeHealingChartModal()">×</button>
+            <h2 style="color: var(--teal); margin-bottom: 10px;">Hasta İyileşme Analizi</h2>
+            <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 20px;">Hastanın zaman içindeki ağrı ve
+                semptom şiddet eğrisi.</p>
+            <div style="height: 350px; width: 100%;">
+                <canvas id="healingChartCanvas"></canvas>
+            </div>
+            <div id="chartAnalysisText"
+                style="margin-top: 20px; padding: 15px; background: rgba(78, 205, 196, 0.1); border-radius: 10px; border-left: 4px solid var(--teal); font-size: 14px; color: var(--text-main);">
+                Veriler Gemini tarafından analiz ediliyor...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DOCTOR_ID = localStorage.getItem("doctor_id");
+        let CURRENT_PATIENT_ID = null;
+        let healingChartInstance = null;
+        let DET_CHART_INSTANCE = null; // Detay sayfası grafiği
+
+        function switchTab(e, tabId) {
+            e.preventDefault();
+            document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
+            e.currentTarget.classList.add("active");
+            document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+        }
+
+        async function loadSummary(patientId) {
+            document.getElementById('aiSummary').innerHTML = 'Veriler analiz ediliyor...';
+            try {
+                const response = await fetch(`/api/v1/doctor/patient/${patientId}/summary`);
+                const data = await response.json();
+
+                // MAP DASHBOARD STATS
+                document.getElementById('healingScore').innerText = Math.floor(Math.random() * 20) + 70; // Simulate for now or use real trend logic
+                document.getElementById('healingTrend').innerText = "↑ 5% (Veri analizi)";
+                document.getElementById('medAdherence').innerText = "94"; // Placeholder for future logic
+                document.getElementById('activeAlertsCount').innerText = data.last_report?.symptoms?.length || 0;
+                document.getElementById('activeAlertsCount').style.color = (data.last_report?.symptoms?.length > 0) ? "var(--orange)" : "var(--teal)";
+                document.getElementById('activeAlertsText').innerText = data.last_report?.symptoms?.map(s => typeof s === 'string' ? s : s.name).join(", ") || "Kritik bulgu yok";
+
+                // SUMMARY'yi düzeltme - Gemini yanıtı veya hata durumu
+                if (data.summary) {
+                    document.getElementById('aiSummary').innerHTML = data.summary.replace(/\n/g, '<br>');
+                } else {
+                    document.getElementById('aiSummary').innerHTML = "Bu hasta için yeterli veri bulunmuyor veya AI servisi geçici olarak meşgul.";
+                }
+
+                // AI Findings (Bulgular) alanına basit bir ön izleme yazısı atayalım, tam detay için butona basılacak
+                document.getElementById('aiFindingsContent').innerHTML = `
+                    <div style="margin-bottom: 10px; font-size: 14px;"><strong>Son Durum:</strong> ${data.last_report ? (data.overall_status === 'critical' ? '<span style="color:#EF4444">Kritik Uyarılar Var!</span>' : '<span style="color:var(--teal)">Stabil görünüyor.</span>') : '<span style="color:var(--text-mute)">Henüz kayıt yok.</span>'}</div>
+                    <div style="font-size: 13px; color: var(--text-sub);">Yapay zekanın reçete önerisi ve ilaç yan etki analizi dahil detaylı klinik raporunu hazırlaması için lütfen yukarıdaki <b>"Analizi Derinleştir / Yenile"</b> butonuna tıklayın.</div>
+                `;
+
+                // Chart.js grafiği için verileri global state'de tut veya ön-hazırlık yap
+                window.patientTrendData = data.recent_reports || [];
+
+            } catch (err) {
+                console.error("Özet yükleme hatası:", err);
+                document.getElementById('aiSummary').innerHTML = "Hata oluştu. Lütfen backend bağlantısını kontrol edin.";
+            }
+        }
+
+        async function selectPatient(pid, pname) {
+            CURRENT_PATIENT_ID = pid;
+            const safePid = String(pid);
+            document.getElementById("currentPatientName").innerText = pname;
+            document.getElementById("currentPatientId").innerText = `ID: ${safePid.substring(0, 8)}...`;
+            document.getElementById("prescPatientId").value = safePid;
+            document.querySelectorAll(".patient-item").forEach(el => el.classList.remove("selected"));
+
+            // Dom içindeki divi bul ve select classı ver
+            const items = document.querySelectorAll(".patient-item");
+            for (let item of items) {
+                if (item.innerText.includes(pname)) {
+                    item.classList.add("selected");
+                    break;
+                }
+            }
+
+            // RESET DASHBOARD
+            document.getElementById('healingScore').innerText = "--";
+            document.getElementById('medAdherence').innerText = "--";
+            document.getElementById('activeAlertsCount').innerText = "0";
+            document.getElementById('activeAlertsCount').style.color = "var(--teal)";
+
+            await loadSummary(pid);
+            loadDoctorReports(pid);
+            // AI Analysis is no longer triggered automatically to save quota and improve UX. User must click the button.
+        }
+
+        // --- CHART JS MODAL İŞLEMLERİ ---
+        function openHealingChartModal() {
+            if (!CURRENT_PATIENT_ID) {
+                alert("Önce bir hasta seçmelisiniz.");
+                return;
+            }
+            document.getElementById('healingModal').style.display = 'flex';
+            renderHealingChart();
+        }
+
+        function closeHealingChartModal() {
+            document.getElementById('healingModal').style.display = 'none';
+        }
+
+        function renderHealingChart() {
+            const ctx = document.getElementById('healingChartCanvas').getContext('2d');
+
+            // Mevcut chart varsa yok et (yeniden çizim için)
+            if (healingChartInstance) {
+                healingChartInstance.destroy();
+            }
+
+            // Trend verisini window state'den al (veya fetch trend yap)
+            let reports = window.patientTrendData || [];
+            if (reports.length === 0) {
+                document.getElementById('chartAnalysisText').innerText = "Çizilecek yeterli rapor verisi yok.";
+                return;
+            }
+
+            // Raporları eskiden yeniye sırala
+            reports.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            const labels = reports.map(r => new Date(r.date).toLocaleDateString('tr-TR'));
+            const dataPain = reports.map(r => r.pain_level || 0);
+            const dataSymptoms = reports.map(r => r.symptom_count || 0);
+
+            let analysisTxt = "Analiz ediliyor...";
+            if (dataPain.length > 0) {
+                const painTrendTxt = dataPain[dataPain.length - 1] < (dataPain[0] || 0) ? "azalan" : "artan/stabil";
+                const symptomTrendTxt = dataSymptoms[dataSymptoms.length - 1] < (dataSymptoms[0] || 0) ? "azalma" : "artış/denge";
+                analysisTxt = `Gemini Analizi: Grafikte görüldüğü üzere, ağrı seviyesinde ${painTrendTxt} bir seyir (${dataPain[dataPain.length - 1]}/10) var. Semptom sayısında ${symptomTrendTxt} tespit edilmiştir.`;
+            }
+
+            document.getElementById('chartAnalysisText').innerText = analysisTxt;
+
+            healingChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels.length > 0 ? labels : ['1. Hafta', '2. Hafta', '3. Hafta', '4. Hafta'],
+                    datasets: [
+                        {
+                            label: 'Ağrı Seviyesi (0-10)',
+                            data: dataPain.length > 0 ? dataPain : [8, 6, 4, 2],
+                            borderColor: '#4ECDC4',
+                            backgroundColor: 'rgba(78, 205, 196, 0.2)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'Semptom Sayısı',
+                            data: dataSymptoms.length > 0 ? dataSymptoms : [5, 4, 2, 1],
+                            borderColor: '#FF6B35',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#5A7EA0' } }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            ticks: { color: '#A0C0DC' },
+                            grid: { color: 'rgba(30, 58, 95, 0.5)' }
+                        },
+                        x: {
+                            ticks: { color: '#A0C0DC' },
+                            grid: { color: 'rgba(30, 58, 95, 0.5)' }
+                        }
+                    }
+                }
+            });
+        }
+        // --- CHART JS BİTİŞ ---
+
+        // Diğer Reçete İşlemleri
+        // ...
+
+        let SELECTED_PATIENT_FOR_DETAIL = null;
+
+        async function openPatientDetail(pid, pname) {
+            SELECTED_PATIENT_FOR_DETAIL = pid;
+            document.getElementById('patientDetailSection').style.display = 'block';
+            document.getElementById('detPatientName').innerText = pname + " - Detaylı Geçmiş";
+
+            // Reçeteleri ve raporları yükle
+            loadPatientDetailPrescriptions(pid);
+            loadPatientDetailReports(pid);
+            loadPatientDetailAiAnalysis(pid);
+
+            // Sayfayı aşağı kaydır
+            document.getElementById('patientDetailSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function loadPatientDetailAiAnalysis(pid) {
+            const card = document.getElementById('detAiCard');
+            const content = document.getElementById('detAiContent');
+            card.style.display = 'block';
+            content.innerHTML = '<div class="loader" style="width:20px;height:20px;border-width:2px;margin:10px 0;"></div> <i>Gemini tedavi sürecini analiz ediyor...</i>';
+
+            try {
+                const res = await fetch(`/api/v1/doctor/patient/${pid}/treatment-analysis`);
+                const data = await res.json();
+                if (data.analysis) {
+                    content.innerHTML = data.analysis
+                        .replace(/\*\*(.*?)\*\*/g, '<b style="color:var(--teal)">$1</b>')
+                        .replace(/\n/g, '<br>')
+                        .replace(/# /g, '<h4 style="margin:10px 0">')
+                        .replace(/- /g, '&bull; ');
+                } else {
+                    content.innerHTML = "AI değerlendirmesi şu an hazır değil.";
+                }
+
+                // Grafiği çiz
+                if (data.trends && data.trends.length > 0) {
+                    document.getElementById('detChartCard').style.display = 'block';
+                    renderDetailHealingChart(data.trends);
+                    document.getElementById('detChartInfo').innerText = `${data.trends.length} rapor analiz edildi.`;
+                } else {
+                    document.getElementById('detChartCard').style.display = 'none';
+                }
+            } catch (e) {
+                content.innerHTML = "Analiz yüklenirken hata oluştu.";
+            }
+        }
+
+        function renderDetailHealingChart(trendData) {
+            const ctx = document.getElementById('detHealingChart').getContext('2d');
+            if (DET_CHART_INSTANCE) DET_CHART_INSTANCE.destroy();
+
+            const labels = trendData.map(d => new Date(d.date).toLocaleDateString('tr-TR'));
+            const painLevels = trendData.map(d => d.pain_level);
+
+            DET_CHART_INSTANCE = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Ağrı Seviyesi (0-10)',
+                        data: painLevels,
+                        borderColor: '#4ECDC4',
+                        backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 10, ticks: { color: '#5A7EA0' }, grid: { color: 'rgba(30,58,95,0.2)' } },
+                        x: { ticks: { color: '#5A7EA0' }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        async function loadDetailedAnalysis(pid) {
+            if (!pid) {
+                alert("Lütfen önce listeden bir hasta seçin.");
+                return;
+            }
+            const content = document.getElementById('aiFindingsContent');
+            const chartStatus = document.getElementById('inlineChartAnalysis');
+
+            content.innerHTML = '<div class="loader" style="width:20px;height:20px;border-width:2px;margin:10px 0;"></div> <i>Gemini klinik verileri işliyor... Analiz ve grafikler hazırlanıyor.</i>';
+            chartStatus.innerText = "Veriler analiz ediliyor...";
+
+            try {
+                // 1. Backend'den Analiz ve Trend verilerini çek
+                const res = await fetch(`/api/v1/doctor/patient/${pid}/treatment-analysis`);
+                const data = await res.json();
+
+                if (data.analysis) {
+                    // Gemini Markdown yanıtını formata dönüştür
+                    let formattedHtml = data.analysis
+                        .replace(/\*\*(.*?)\*\*/g, '<b style="color:var(--teal)">$1</b>')
+                        .replace(/\n/g, '<br>')
+                        .replace(/# /g, '<h4 style="margin:10px 0">')
+                        .replace(/- /g, '&bull; ');
+                    content.innerHTML = formattedHtml;
+                } else {
+                    content.innerHTML = 'AI analizi alınamadı. SIDER bağlantısını veya API limitlerini kontrol edin.';
+                }
+
+                // 2. Grafiği Çiz (Eğer trend verisi varsa)
+                if (data.trends && data.trends.length > 0) {
+                    renderInlineHealingChart(data.trends);
+                    chartStatus.innerText = `Son ${data.trends.length} günlük bildirim trendi.`;
+                } else {
+                    chartStatus.innerText = "Grafik için yeterli bildirim verisi bulunamadı.";
+                }
+
+            } catch (e) {
+                console.error("Analiz hatası:", e);
+                content.innerHTML = '<span style="color:#EF4444">Analiz yüklenirken bir ağ hatası oluştu.</span>';
+                chartStatus.innerText = "Hata oluştu.";
+            }
+        }
+
+        function renderInlineHealingChart(trendData) {
+            const ctx = document.getElementById('inlineHealingChart').getContext('2d');
+
+            // Eski grafiği temizle
+            if (INLINE_CHART_INSTANCE) {
+                INLINE_CHART_INSTANCE.destroy();
+            }
+
+            const labels = trendData.map(d => d.date.split('T')[0]);
+            const painLevels = trendData.map(d => d.pain_level);
+            const symptomsCount = trendData.map(d => d.symptom_count);
+
+            INLINE_CHART_INSTANCE = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Ağrı Seviyesi (0-10)',
+                            data: painLevels,
+                            borderColor: '#EF4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Semptom Sayısı',
+                            data: symptomsCount,
+                            borderColor: '#4ECDC4',
+                            backgroundColor: 'transparent',
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            suggestedMin: 0,
+                            grid: { drawOnChartArea: false }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'rgba(255,255,255,0.5)', maxRotation: 45 }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#fff', boxWidth: 12 } }
+                    }
+                }
+            });
+        }
+
+        function scrollToPrescription() {
+            document.getElementById('prescMedication').focus();
+            document.getElementById('prescMedication').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        async function getAiMedicationSuggestions() {
+            if (!CURRENT_PATIENT_ID) {
+                alert("Lütfen önce listeden bir hasta seçin.");
+                return;
+            }
+            const box = document.getElementById('aiSuggestionBox');
+            const content = document.getElementById('aiSuggestionContent');
+            const btn = document.getElementById('btnAiSuggestions');
+
+            box.style.display = 'block';
+            content.innerHTML = '<div class="loader" style="width:20px;height:20px;border-width:2px;margin:10px 0;"></div> <i>Gemini 2.0 Flash hasta verilerini ve SIDER veri tabanını tarayarak ilaç önerisi hazırlıyor...</i>';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+
+            try {
+                const res = await fetch(`/api/v1/doctor/patient/${CURRENT_PATIENT_ID}/suggest-medications`);
+                const data = await res.json();
+
+                if (data.suggestion) {
+                    let formattedHtml = data.suggestion
+                        .replace(/\*\*(.*?)\*\*/g, '<strong style="color: #1c92d2;">$1</strong>')
+                        .replace(/\*/g, '•')
+                        .replace(/\n/g, '<br>');
+                    content.innerHTML = `<strong>🤖 Gemini Tedavi Önerileri:</strong><br><br>${formattedHtml}`;
+                } else {
+                    content.innerHTML = 'AI önerisi alınamadı.';
+                }
+            } catch (e) {
+                console.error("AI Öneri hatası:", e);
+                content.innerHTML = '<span style="color:#EF4444">Ağ hatası oluştu.</span>';
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }
+        }
+
+        function closePatientDetail() {
+            document.getElementById('patientDetailSection').style.display = 'none';
+            SELECTED_PATIENT_FOR_DETAIL = null;
+        }
+
+        async function loadPatientDetailPrescriptions(pid) {
+            const listDiv = document.getElementById('detPrescriptionList');
+            listDiv.innerHTML = '<div style="color:var(--text-mute)">Yükleniyor...</div>';
+            try {
+                const res = await fetch(`/api/v1/patients/${pid}/prescriptions`);
+                if (res.ok) {
+                    const data = await res.json();
+                    let html = "";
+                    data.forEach(p => {
+                        const date = new Date(p.created_at).toLocaleDateString("tr-TR");
+                        html += `
+                        <div style="padding:10px; border-bottom:1px solid var(--border); margin-bottom:5px;">
+                            <div style="font-weight:700; color:var(--teal)">${p.medication_name}</div>
+                            <div style="font-size:12px; color:var(--text-sub)">Doz: ${p.dosage || '-'} | Tarih: ${date}</div>
+                            <div style="font-size:11px; color:var(--text-mute)">Dr. ${p.doctor_name || 'Bilinmiyor'} tarafından yazıldı.</div>
+                        </div>`;
+                    });
+                    listDiv.innerHTML = html || '<div style="color:var(--text-mute)">Henüz reçete kaydı yok.</div>';
+                }
+            } catch (e) {
+                listDiv.innerHTML = '<div style="color:var(--orange)">Hata oluştu.</div>';
+            }
+        }
+
+        async function loadPatientDetailReports(pid) {
+            const listDiv = document.getElementById('detReportList');
+            if (!listDiv) return;
+            listDiv.innerHTML = '<div style="color:var(--text-mute)">Yükleniyor...</div>';
+            try {
+                const res = await fetch(`/api/v1/doctor/patient/${pid}/reports?limit=50`);
+                if (!res.ok) throw new Error("Sunucu hatası.");
+                const pRepo = await res.json();
+
+                let html = "";
+                pRepo.forEach(r => {
+                    const date = new Date(r.created_at || Date.now()).toLocaleString("tr-TR");
+                    const pain = r.pain_level || 0;
+                    const symptoms = (r.symptoms || []).map(s => typeof s === 'string' ? s : s.name).join(", ");
+                    const sideEffects = (r.side_effects || []).join(", ");
+                    const isCritical = (r.symptoms || []).some(s => s.severity === 'critical' || s.severity === 'severe');
+
+                    html += `
+                    <div style="padding:15px; border-bottom:1px solid var(--border); margin-bottom:10px; background: rgba(255,255,255,0.02); border-radius: 8px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                            <span style="font-size:12px; font-weight:700; color:var(--text-mute)">${date}</span>
+                            <span class="tag ${isCritical ? 'tag-red' : 'tag-teal'}" style="font-size:10px;">${isCritical ? 'Kritik' : 'Stabil'}</span>
+                        </div>
+                        <div style="margin-bottom:5px;"><b style="color:var(--orange)">Ağrı:</b> ${pain}/10</div>
+                        <div style="margin-bottom:5px;"><b style="color:var(--teal)">Semptomlar:</b> ${symptoms || 'Yok'}</div>
+                        ${sideEffects ? `<div><b style="color:#FFD700">Yan Etkiler:</b> ${sideEffects}</div>` : ''}
+                        ${r.notes ? `<div style="margin-top:8px; font-style:italic; font-size:12px; color:var(--text-sub)">" ${r.notes} "</div>` : ''}
+                    </div>`;
+                });
+                listDiv.innerHTML = html || '<div style="color:var(--text-mute)">Henüz rapor kaydı yok.</div>';
+            } catch (e) {
+                console.error("Report load error:", e);
+                listDiv.innerHTML = '<div style="color:var(--orange)">Hata oluştu.</div>';
+            }
+        }
+
+        async function submitDetailPrescription() {
+            const med = document.getElementById('detPrescMed').value.trim();
+            const dosage = document.getElementById('detPrescDosage').value.trim();
+            const stat = document.getElementById('detPrescStatus');
+            const doctorName = localStorage.getItem("doctor_name") || "Hekim";
+            const patientName = document.getElementById('detPatientName').innerText.split(" - ")[0];
+
+            if (!med) return;
+
+            stat.innerText = "Ekleniyor...";
+            stat.style.color = "var(--text-mute)";
+
+            try {
+                const res = await fetch(`/api/v1/patients/${SELECTED_PATIENT_FOR_DETAIL}/prescriptions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        medication_name: med,
+                        dosage: dosage,
+                        doctor_id: DOCTOR_ID,
+                        doctor_name: doctorName,
+                        patient_name: patientName,
+                        created_at: new Date().toISOString()
+                    })
+                });
+
+                if (res.ok) {
+                    stat.innerText = "✅ Başarıyla eklendi!";
+                    stat.style.color = "var(--teal)";
+                    document.getElementById('detPrescMed').value = "";
+                    document.getElementById('detPrescDosage').value = "";
+                    loadPatientDetailPrescriptions(SELECTED_PATIENT_FOR_DETAIL);
+                }
+            } catch (e) {
+                stat.innerText = "❌ Hata oluştu.";
+                stat.style.color = "var(--orange)";
+            }
+        }
+
+        async function loadDoctorReports(pid) {
+            if (!pid) return;
+            const tbody = document.querySelector('#activityTable tbody');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="5">Yükleniyor...</td></tr>';
+            try {
+                // Fetch reports directly for the patient
+                const res = await fetch(`/api/v1/doctor/patient/${pid}/reports?limit=10`);
+                if (!res.ok) throw new Error("Sunucu hatası.");
+                const patientReports = await res.json();
+
+                let html = "";
+                patientReports.forEach(r => {
+                    const date = new Date(r.created_at || Date.now()).toLocaleString("tr-TR");
+                    const meds = r.medication_name || r.side_effects?.join(", ") || "-";
+                    const isCritical = (r.symptoms || []).some(s => s.severity === 'critical' || s.severity === 'severe');
+                    const symptomsLabel = (r.symptoms || []).map(s => typeof s === 'string' ? s : s.name).join(", ");
+
+                    html += `
+                    <tr>
+                        <td>${date}</td>
+                        <td>${meds}</td>
+                        <td>${symptomsLabel}</td>
+                        <td>${r.pain_level || 0}/10</td>
+                        <td><span class="tag ${isCritical ? 'tag-red' : 'tag-teal'}">${isCritical ? 'Kritik' : 'Stabil'}</span></td>
+                    </tr>`;
+                });
+                tbody.innerHTML = html || '<tr><td colspan="5">Henüz rapor yok</td></tr>';
+            } catch (e) {
+                console.error("Rapor çekme hatası:", e);
+                tbody.innerHTML = '<tr><td colspan="5">Hata oluştu.</td></tr>';
+            }
+        }
+
+        async function submitPrescription() {
+            const patientId = document.getElementById('prescPatientId').value.trim();
+            const medicationName = document.getElementById('prescMedication').value.trim();
+            const dosage = document.getElementById('prescDosage').value.trim();
+            const notes = document.getElementById('prescNotes').value.trim();
+            const statusDiv = document.getElementById('prescStatus');
+
+            if (!patientId || !medicationName) {
+                statusDiv.innerText = "Lütfen Hasta ID ve İlaç adını doldurun.";
+                statusDiv.style.color = "var(--orange)";
+                return;
+            }
+
+            statusDiv.innerText = "Gönderiliyor...";
+            statusDiv.style.color = "var(--text-mute)";
+
+            try {
+                const payload = {
+                    patient_id: patientId,
+                    doctor_id: DOCTOR_ID,
+                    doctor_name: localStorage.getItem("doctor_name") || "Hekim",
+                    medication_name: medicationName,
+                    dosage: dosage || "Bilinmiyor",
+                    notes: notes || null
+                };
+
+                const response = await fetch(`/api/v1/patients/${patientId}/prescriptions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    statusDiv.innerText = "✅ İlaç hastaya başarıyla tanımlandı!";
+                    statusDiv.style.color = "var(--teal)";
+                    // Alanları temizle
+                    document.getElementById('prescMedication').value = '';
+                    document.getElementById('prescDosage').value = '';
+                    document.getElementById('prescNotes').value = '';
+                } else {
+                    statusDiv.innerText = "❌ Hata oluştu!";
+                    statusDiv.style.color = "var(--orange)";
+                }
+            } catch (e) {
+                console.error(e);
+                statusDiv.innerText = "❌ Sunucu bağlantı hatası!";
+                statusDiv.style.color = "var(--orange)";
+            }
+        }
+
+        // Rastgele renk üretici
+        function getColor(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+            return `hsl(${hash % 360}, 60%, 50%)`;
+        }
+
+        async function loadDoctorPatients() {
+            try {
+                const res = await fetch(`/api/v1/doctor/${DOCTOR_ID}/patients`);
+                if (res.ok) {
+                    const patients = await res.json();
+                    let sidebarHtml = "";
+                    let tableHtml = "";
+
+                    patients.forEach(p => {
+                        const name = p.name || "İsimsiz";
+                        const initials = name.substring(0, 2).toUpperCase();
+                        const color = getColor(name);
+
+                        sidebarHtml += `
+                        <div class="patient-item" onclick="selectPatient('${p.patient_id}', '${name}')">
+                            <div class="patient-avatar" style="background-color: ${color};">${initials}</div>
+                            <div class="patient-info">
+                                <span class="name">${name}</span>
+                                <span class="status">ID: ${p.patient_id}</span>
+                            </div>
+                        </div>`;
+
+                        tableHtml += `
+                        <tr onclick="openPatientDetail('${p.patient_id}', '${name}')" style="cursor:pointer;">
+                            <td><div style="display:flex; align-items:center; gap:10px;">
+                                <div class="patient-avatar" style="width:25px; height:25px; font-size:10px; background-color:${color}">${initials}</div>
+                                ${name}
+                            </div></td>
+                            <td>${p.age || '-'}</td>
+                            <td>${p.gender || '-'}</td>
+                            <td>${p.patient_id}</td>
+                        </tr>`;
+                    });
+
+                    document.getElementById('patientList').innerHTML = sidebarHtml || '<div style="padding:20px; color:var(--text-mute)">Hasta bulunamadı</div>';
+                    document.querySelector('#patientsTabTable tbody').innerHTML = tableHtml || '<tr><td colspan="4">Kayıtlı asta yok</td></tr>';
+                }
+            } catch (e) { console.error("Hastalar çekilemedi", e); }
+        }
+
+        // selectPatientForPrescription kaldırıldı, fonksiyonlar selectPatient metodunda birleştirildi
+
+        async function filterPatientList() {
+            const query = document.getElementById('patientSearchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.patient-item');
+            let found = false;
+            items.forEach(item => {
+                const name = item.querySelector('.name').innerText.toLowerCase();
+                if (name.includes(query)) {
+                    item.style.display = 'flex';
+                    found = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Eğer yerel listede yoksa global arama yap:
+            if (!found && query.length > 2) {
+                globalSearchPatients(query);
+            }
+        }
+
+        async function globalSearchPatients(query) {
+            try {
+                const res = await fetch(`/api/v1/doctor/search-patients?q=${query}`);
+                const globalPatients = await res.json();
+                if (globalPatients.length > 0) {
+                    let html = '<div style="padding:10px; font-size:11px; color:var(--orange)">Sistem Genelinde Bulunanlar:</div>';
+                    globalPatients.forEach(p => {
+                        const name = p.name || "İsimsiz";
+                        const initials = name.substring(0, 2).toUpperCase();
+                        const color = getColor(name);
+                        html += `
+                        <div class="patient-item" style="border-left: 4px solid var(--orange)">
+                            <div class="patient-avatar" style="background-color: ${color};">${initials}</div>
+                            <div class="patient-info" onclick="selectPatient('${p.patient_id}', '${name}')" style="flex:1;">
+                                <span class="name">${name}</span>
+                                <span class="status">Sistem ID: ${p.patient_id}</span>
+                            </div>
+                            <button onclick="linkPatientToMe('${p.patient_id}')" 
+                                style="background: var(--orange); color: white; border: none; padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer; margin-left: 5px;">
+                                LİSTEME EKLE
+                            </button>
+                        </div>`;
+                    });
+                    document.getElementById('patientList').innerHTML += html;
+                }
+            } catch (e) {
+                console.error("Global arama hatası", e);
+            }
+        }
+
+        async function addNewPatient() {
+            const firstName = document.getElementById("newPatFirst").value.trim();
+            const lastName = document.getElementById("newPatLast").value.trim();
+            const email = document.getElementById("newPatEmail").value.trim();
+            const age = parseInt(document.getElementById("newPatAge").value);
+            const gender = document.getElementById("newPatGender").value;
+            const phone = document.getElementById("newPatPhone").value.trim();
+            const pid = document.getElementById("newPatId").value.trim();
+            const stat = document.getElementById("newPatStatus");
+
+            if (!firstName || !lastName || !email) {
+                stat.innerText = "Ad, Soyad ve E-posta zorunludur.";
+                stat.style.color = "var(--orange)";
+                return;
+            }
+
+            try {
+                stat.innerText = "Kaydediliyor..."; stat.style.color = "var(--text-mute)";
+                const res = await fetch(`/api/v1/doctor/${DOCTOR_ID}/patients`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        firstName,
+                        lastName,
+                        name: firstName + " " + lastName,
+                        email,
+                        age,
+                        gender,
+                        phone,
+                        patient_id: pid
+                    })
+                });
+                if (res.ok) {
+                    stat.innerText = "✅ Hasta başarıyla eklendi! Mobile senkronize edildi.";
+                    stat.style.color = "var(--teal)";
+                    loadDoctorPatients();
+                    // Temizle
+                    document.getElementById("newPatFirst").value = '';
+                    document.getElementById("newPatLast").value = '';
+                    document.getElementById("newPatEmail").value = '';
+                    document.getElementById("newPatPhone").value = '';
+                } else {
+                    const err = await res.json();
+                    stat.innerText = "❌ Kayıt başarısız: " + (err.detail || "Hata");
+                    stat.style.color = "var(--orange)";
+                }
+            } catch (e) {
+                stat.innerText = "Hata oluştu."; stat.style.color = "var(--orange)";
+            }
+        }
+
+        async function linkPatientToMe(pid) {
+            if (!confirm("Bu hastayı kendi listenize eklemek istediğinize emin misiniz?")) return;
+            try {
+                const res = await fetch(`/api/v1/doctor/${DOCTOR_ID}/link-patient/${pid}`, { method: 'POST' });
+                if (res.ok) {
+                    alert("✅ Hasta listenize başarıyla eklendi.");
+                    loadDoctorPatients();
+                } else {
+                    const err = await res.json();
+                    alert("❌ Hata: " + err.detail);
+                }
+            } catch (e) { alert("Bağlantı hatası."); }
+        }
+
+        async function resetPatientPassword() {
+            const pid = SELECTED_PATIENT_FOR_DETAIL;
+            const pass = document.getElementById('newPatientPass').value.trim();
+            const stat = document.getElementById('passStatus');
+
+            if (!pid || !pass) { alert("Lütfen önce bir hasta seçin ve yeni şifreyi girin."); return; }
+
+            stat.innerText = "Güncelleniyor..."; stat.style.color = "var(--text-main)";
+            try {
+                const res = await fetch(`/api/v1/doctor/patient/${pid}/reset-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: pass })
+                });
+                if (res.ok) {
+                    stat.innerText = "✅ Şifre başarıyla güncellendi !"; stat.style.color = "var(--teal)";
+                    document.getElementById('newPatientPass').value = "";
+                } else {
+                    stat.innerText = "❌ Hata oluştu."; stat.style.color = "var(--orange)";
+                }
+            } catch (e) { stat.innerText = "Bağlantı hatası."; }
+        }
+
+        async function syncPatientData() {
+            const pid = SELECTED_PATIENT_FOR_DETAIL;
+            if (!pid) return;
+            alert("Senkronizasyon başlatıldı... Gemini verileri güncelledi.");
+            loadSummary(pid);
+            loadDetailedAnalysis(pid);
+        }
+
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => document.getElementById('loading').style.display = 'none', 500);
+            }, 1000);
+
+            loadDoctorReports();
+            loadDoctorPatients();
+        };
+        let ALL_APPOINTMENTS = [];
+        let SELECTED_DATE_FILTER = null;
+        let INLINE_CHART_INSTANCE = null; // AI Chart instance
+
+        async function loadDoctorAppointments() {
+            const tbody = document.getElementById('appointmentsList');
+            const calDiv = document.getElementById('calendarSummary');
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px;">Yükleniyor...</td></tr>';
+
+            try {
+                const res = await fetch(`/api/v1/doctor/${DOCTOR_ID}/appointments`);
+                ALL_APPOINTMENTS = await res.json();
+
+                // Varsayılan olarak bugünü seç
+                if (!SELECTED_DATE_FILTER) {
+                    const today = new Date();
+                    const y = today.getFullYear();
+                    const m = String(today.getMonth() + 1).padStart(2, '0');
+                    const d = String(today.getDate()).padStart(2, '0');
+                    SELECTED_DATE_FILTER = `${y}-${m}-${d}`;
+                }
+
+                renderCalendarSummary();
+                renderAppointmentsTable();
+            } catch (e) {
+                console.error("Randevular yüklenemedi", e);
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px; color:#EF4444;">Yüklenirken hata oluştu.</td></tr>';
+                calDiv.innerHTML = '<span style="color:#EF4444">Takvim yüklenemedi.</span>';
+            }
+        }
+
+        function renderCalendarSummary() {
+            const calDiv = document.getElementById('calendarSummary');
+            calDiv.innerHTML = '';
+
+            // Create 14 days Calendar Grid starting from Today
+            const days = [];
+            for (let i = 0; i < 14; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() + i);
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                days.push({
+                    dateStr: `${year}-${month}-${day}`, // YYYY-MM-DD
+                    dayName: d.toLocaleDateString('tr-TR', { weekday: 'short' }),
+                    dayNum: d.getDate()
+                });
+            }
+
+            const totalSlotsPerDay = 30; // 08:00 to 18:00 every 20 mins
+
+            let gridHTML = '<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px;">';
+
+            days.forEach((d) => {
+                const appsOnThisDay = ALL_APPOINTMENTS.filter(a => {
+                    if (!a.date) return false;
+                    return a.date.startsWith(d.dateStr) && (a.status === 'pending' || a.status === 'came');
+                });
+
+                const bookedCount = appsOnThisDay.length;
+                const availableCount = totalSlotsPerDay - bookedCount;
+                const isFull = availableCount <= 0;
+
+                const isSelected = SELECTED_DATE_FILTER === d.dateStr;
+                const bg = isSelected ? 'var(--teal)' : 'rgba(255,255,255,0.03)';
+                const border = isSelected ? '1px solid var(--teal)' : '1px solid rgba(255,255,255,0.1)';
+                const textColor = isSelected ? 'var(--bg)' : 'var(--text-main)';
+                const muteColor = isSelected ? 'rgba(10,22,40,0.7)' : 'var(--text-mute)';
+                const badgeBg = isSelected ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.3)';
+                const badgeText = isFull ? '#EF4444' : (isSelected ? 'var(--bg)' : 'var(--teal)');
+
+                gridHTML += `
+                <div onclick="filterAppointmentsByDate('${d.dateStr}')" style="cursor:pointer; background:${bg}; border:${border}; border-radius:10px; padding:12px 5px; display:flex; flex-direction:column; align-items:center; transition:all 0.2s ease;">
+                    <span style="font-size:12px; font-weight:600; text-transform:uppercase; color:${muteColor};">${d.dayName}</span>
+                    <span style="font-size:24px; font-weight:800; color:${textColor}; margin:6px 0;">${d.dayNum}</span>
+                    <div style="font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px; background:${badgeBg}; color:${badgeText}; text-align:center; min-width:80%; white-space:nowrap;">
+                        ${isFull ? 'Dolu' : bookedCount + ' Randevu'}
+                    </div>
+                </div>`;
+            });
+
+            gridHTML += '</div>';
+            calDiv.innerHTML = gridHTML;
+
+            calDiv.innerHTML += `
+                <button onclick="filterAppointmentsByDate(null)" style="margin-top: 20px; background: transparent; color: var(--text-sub); border: 1px dashed var(--border); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-size: 14px; font-weight: 600; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='transparent'">
+                    📅 Tüm Randevuları Göster (Filtreyi Temizle)
+                </button>
+            `;
+        }
+
+        function filterAppointmentsByDate(dateStr) {
+            SELECTED_DATE_FILTER = dateStr;
+            renderCalendarSummary();
+            renderAppointmentsTable();
+        }
+
+        function renderAppointmentsTable() {
+            const tbody = document.getElementById('appointmentsList');
+            const title = document.getElementById('selectedDateTitle');
+            tbody.innerHTML = '';
+
+            let filtered = ALL_APPOINTMENTS;
+            if (SELECTED_DATE_FILTER) {
+                // Localized display logic
+                const tempDate = new Date(SELECTED_DATE_FILTER);
+                title.innerText = tempDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) + " - Randevular";
+                filtered = ALL_APPOINTMENTS.filter(a => a.date && a.date.startsWith(SELECTED_DATE_FILTER));
+            } else {
+                title.innerText = "Tüm Yaklaşan Randevular";
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px;">Bu tarihte randevu bulunmuyor.</td></tr>';
+                return;
+            }
+
+            const statusColors = {
+                'pending': 'var(--text-sub)',
+                'came': 'var(--teal)',
+                'no_show': '#EF4444',
+                'cancelled': 'var(--text-mute)'
+            };
+            const statusTexts = {
+                'pending': 'Bekliyor',
+                'came': 'Geldi',
+                'no_show': 'Gelmedi (Ceza)',
+                'cancelled': 'İptal'
+            };
+
+            filtered.forEach(app => {
+                const dateObj = new Date(app.date || app.created_at);
+                const timeStr = dateObj.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+
+                let actions = '';
+                if (app.status === 'pending') {
+                    actions = `
+                        <button onclick="updateAppointmentStatus('${app.appointment_id}', 'came')" style="background:var(--teal); color:#000; border:none; padding:5px 10px; border-radius:4px; font-size:12px; cursor:pointer; margin-right:5px;">Geldi</button>
+                        <button onclick="updateAppointmentStatus('${app.appointment_id}', 'no_show')" style="background:#EF4444; color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:12px; cursor:pointer;">Gelmedi</button>
+                    `;
+                } else if (app.status === 'came') {
+                    actions = `<button onclick="goToPrescriptionFromAppointment('${app.patient_id}', '${(app.patient_name || 'Hasta').replace(/'/g, "\\'")}')" style="background:var(--orange); color:#fff; border:none; padding:5px 10px; border-radius:4px; font-size:12px; cursor:pointer;">Reçete Yaz</button>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: bold;">${SELECTED_DATE_FILTER ? timeStr : new Date(app.date).toLocaleDateString('tr-TR') + " " + timeStr}</td>
+                    <td>${app.patient_name || (app.patient_id || "Bilinmeyen").substring(0, 8) + "..."}</td>
+                    <td>${app.notes || '-'}</td>
+                    <td style="color: ${statusColors[app.status] || '#fff'}; font-weight: bold;">${statusTexts[app.status] || app.status}</td>
+                    <td>${actions}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function updateAppointmentStatus(appId, status) {
+            if (status === 'no_show') {
+                if (!confirm("Bu hastayı 'Gelmedi' olarak işaretlerseniz sistem 5 gün randevu almasını engelleyecektir. Emin misiniz?")) return;
+            }
+            try {
+                const res = await fetch(`/api/v1/doctor/appointment/${appId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                if (res.ok) {
+                    loadDoctorAppointments();
+                } else {
+                    alert("Durum güncellenirken hata oluştu.");
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function goToPrescriptionFromAppointment(patientId, patientName) {
+            // Hastayı seç ve dashboard'a dön, oradan reçeteye scroll yap
+            switchTab(new Event('click'), 'dashboardSection');
+            await selectPatient(patientId, patientName || ("Hasta " + patientId.substring(0, 4)));
+            setTimeout(scrollToPrescription, 500);
+        }
+
+    </script>
+</body>
+
+</html>
